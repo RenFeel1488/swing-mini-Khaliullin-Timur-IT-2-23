@@ -11,6 +11,7 @@ public class GuessNumberGame extends JFrame {
     private JLabel resultLabel = new JLabel("Начните игру!");
 
     private int targetNumber;
+    private int attempts = 0; // Счетчик попыток
     private Random random = new Random();
 
     public GuessNumberGame() {
@@ -29,15 +30,19 @@ public class GuessNumberGame extends JFrame {
         guessButton.addActionListener(e -> {
             try {
                 int userGuess = Integer.parseInt(inputField.getText());
+                attempts++; // Увеличиваем счетчик при каждом нажатии
+
                 if (userGuess < targetNumber) {
-                    resultLabel.setText("Больше!");
+                    resultLabel.setText("Больше! (Попытка: " + attempts + ")");
                 } else if (userGuess > targetNumber) {
-                    resultLabel.setText("Меньше!");
+                    resultLabel.setText("Меньше! (Попытка: " + attempts + ")");
                 } else {
-                    resultLabel.setText("Угадал!");
+                    resultLabel.setText("Угадал за " + attempts + " попыток!");
+                    guessButton.setEnabled(false); // Выключаем кнопку после победы
+                    inputField.setEditable(false); // Запрещаем ввод
                 }
             } catch (NumberFormatException ex) {
-                resultLabel.setText("Введите число!");
+                resultLabel.setText("Введите корректное число!");
             }
             inputField.setText("");
         });
